@@ -1,0 +1,39 @@
+host, httpdns.baidubce.com, reject
+host, httpsdns.baidu.com, reject
+host, ecom.map.baidu.com, reject
+host, afdconf.baidu.com, reject
+host, bz-ipdx.baidu.com, reject
+host, integralwall.baidu.com, reject
+host, mobads.baidu.com, reject
+host, mobads-logs.baidu.com, reject
+host, mobads-pre-config.cdn.bcebos.com, reject
+host, cpro.baidustatic.com, reject
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, pangolin-sdk-toutiao-b.com, reject
+host-suffix, ad.zijieapi.com, reject
+host-suffix, open.e.kuaishou.com, reject
+host-suffix, adapi.izuiyou.com, reject
+host-suffix, api.htp.hubcloud.com.cn, reject
+host-suffix, sdk.beizi.biz, reject
+host-suffix, api-htp.beizi.biz, reject
+host-suffix, adx-os.anythinktech.com, reject
+host-suffix, api.ad.xiaomi.com, reject
+host-suffix, sdk.meishu.cn, reject
+host-suffix, ad.qumeng.com, reject
+host, cpc-service-square.58iclick.com, reject
+host-suffix, zhangyuyidong.cn, reject
+host-suffix, api.wangmai.cn, reject
+
+^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome url reject-dict
+^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend url reject-dict
+^https?:\/\/map-push\.cdn\.bcebos\.com\/0a90a35786360906817193cf161afd00\.png url reject-img
+^https?:\/\/lbsugc\.cdn\.bcebos\.com\/ad_ops\/ url reject-img
+
+^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing\/\?(?:oem|container.yuanfang|container.navi_tab|container.the_first|container.du_card_ugc_talos) url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+^https?:\/\/newclient\.map\.baidu\.com\/client\/su\? url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=(?:ads|hw|s)(?:&|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?.*qt=avocado(?:&|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+^https?:\/\/newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/noticebar\/get|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips) url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+^https?:\/\/(?:yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)|navimso\.map\.baidu\.com\/mso\/scene_engine\/navi_resource) url script-response-body https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js
+
+hostname = newclient.map.baidu.com, yongche.baidu.com, navimso.map.baidu.com, map-push.cdn.bcebos.com, lbsugc.cdn.bcebos.com
