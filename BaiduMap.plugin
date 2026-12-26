@@ -1,5 +1,5 @@
 #!name = 百度地图去广告
-#!desc = 移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 21 个独立开关 关闭即可恢复
+#!desc = 移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 19 个独立开关 关闭即可恢复
 #!author = 杏九
 #!homepage = https://t.me/XinG9102
 #!tag = 去广告
@@ -59,14 +59,14 @@ DOMAIN-SUFFIX, api.wangmai.cn, REJECT
 [Rewrite]
 ^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome reject-dict
 ^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend reject-dict
-^https?:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get reject-dict
 ^https?:\/\/map-push\.cdn\.bcebos\.com\/0a90a35786360906817193cf161afd00\.png reject-img
+^https?:\/\/lbsugc\.cdn\.bcebos\.com\/ad_ops\/ reject-img
 
 [Script]
-http-response ^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing\/\?(?:oem|container.yuanfang) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-云控配置净化
+http-response ^https?:\/\/newclient\.map\.baidu\.com\/client\/crossmarketing\/\?(?:oem|container=(?:yuanfang|navi_tab|the_first)) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-云控配置净化
 http-response ^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:su\?|phpui2\/\?.*qt=(?:ads|hw|s)(?:&|$)) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-搜索与详情二进制净化
-http-response ^https?:\/\/newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=false, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-首页详情与我的页净化
+http-response ^https?:\/\/newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/(?:noticebar\/get|phpui2\/\?.*qt=avocado(?:&|$))|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=false, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-首页详情与我的页净化
 http-response ^https?:\/\/(?:yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)|navimso\.map\.baidu\.com\/mso\/scene_engine\/navi_resource) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.js, requires-body=true, binary-body-mode=false, timeout=15, tag=百度地图-打车与路线气泡净化
 
 [MitM]
-hostname = newclient.map.baidu.com, yongche.baidu.com, navimso.map.baidu.com, map-push.cdn.bcebos.com
+hostname = newclient.map.baidu.com, yongche.baidu.com, navimso.map.baidu.com, map-push.cdn.bcebos.com, lbsugc.cdn.bcebos.com
