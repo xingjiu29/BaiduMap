@@ -5,7 +5,7 @@
 #!category=去广告
 #!icon = https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png
 #!arguments=home_hide_feed:true,home_hide_ai_trip:true,search_hide_hotword:true,search_hide_hotrank:true,search_hide_ai:true,search_hide_xiaodu:true,poi_hide_ask_ai:true,poi_hide_ai_search:true,poi_hide_notes:true,poi_hide_ai_review:true,poi_hide_hotel:true,poi_hide_surrounding:true,poi_hide_discover:true,route_hide_scenic:true,mine_hide_ugc:true
-#!arguments-desc=全部 15 个开关统一逻辑：true = 隐藏 false = 显示/恢复
+#!arguments-desc=全部 15 个开关统一逻辑：true = 隐藏，false = 恢复
 
 [Rule]
 DOMAIN,httpdns.baidubce.com,REJECT
