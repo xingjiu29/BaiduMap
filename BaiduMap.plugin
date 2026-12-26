@@ -1,23 +1,26 @@
 #!name = 百度地图去广告与净化
-#!desc = 移除开屏广告、首页横幅广告、底栏打车「六折起」/详情页「特惠」/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼弹窗、打车页营销弹窗与横幅浮标、地点详情页 CPC 广告（大家还在看/同城精选/场站租车/横幅广告/订阅资讯）、我的页签到/天天领钱/出行保/借钱/热门活动/蜜雪冰城皮肤浮窗；非广告功能卡片均提供独立开关并默认隐藏 关闭即可恢复
+#!desc = 移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 21 个独立开关 关闭即可恢复
 #!author = 杏九
 #!homepage = https://t.me/XinG9102
 #!tag = 去广告
 #!icon = 
-
 
 [Argument]
 home_hide_feed = switch, true, tag = 首页-隐藏推荐与内容精选, desc = 隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流
 home_hide_ai_trip = switch, true, tag = 首页-隐藏AI此刻出行卡, desc = 隐藏首页底部「AI此刻·最优路线」智能出行卡片
 search_hide_hotword = switch, true, tag = 搜索-隐藏搜索框热词, desc = 隐藏首页及搜索页搜索框滚动热词
 search_hide_hotrank = switch, true, tag = 搜索-隐藏热度飙升榜, desc = 隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜
-search_hide_ai = switch, true, tag = 搜索-隐藏AI搜索一问即答, desc = 隐藏搜索页「AI搜索 一问即答」入口
+search_hide_ai = switch, true, tag = 搜索-隐藏AI模式与问一问, desc = 隐藏搜索页左上角「AI模式」按钮、「AI搜索 一问即答」入口与联想词「问一问AI」条目
+search_hide_xiaodu = switch, true, tag = 搜索-隐藏小度想想浮标, desc = 隐藏搜索页键盘上方「小度想想」语音浮标与页面引导浮条
 poi_hide_ask_ai = switch, true, tag = 详情页-隐藏问一问AI, desc = 隐藏地点详情页顶部「问一问 AI」标签
-poi_hide_ai_search = switch, true, tag = 详情页-隐藏AI你可能想搜, desc = 隐藏地点详情页「AI推荐·你可能想搜」卡片
+poi_hide_ai_search = switch, true, tag = 详情页-隐藏AI你可能想搜, desc = 隐藏地点详情页「AI推荐·你可能想搜/可能想问」卡片
+poi_hide_notes = switch, true, tag = 详情页-隐藏相关笔记, desc = 隐藏地点详情页横向「相关笔记」图文滑动卡片
 poi_hide_ai_review = switch, true, tag = 详情页-隐藏AI评价, desc = 隐藏地点详情页评论区「AI评价」卡片
 poi_hide_hotel = switch, true, tag = 详情页-隐藏附近酒店推荐, desc = 隐藏地点详情页「附近酒店推荐」卡片
 poi_hide_surrounding = switch, true, tag = 详情页-隐藏周边推荐, desc = 隐藏地点详情页「周边推荐」卡片
 poi_hide_discover = switch, true, tag = 详情页-隐藏发现瀑布流, desc = 隐藏地点详情页「发现」图文攻略瀑布流
+route_hide_scenic = switch, true, tag = 路线-隐藏沿途热门景区, desc = 隐藏驾车路线规划页「查看沿途热门景区」推荐卡片
+mine_hide_footprint = switch, false, tag = 我的-隐藏推荐打卡地, desc = 隐藏我的页上方「推荐打卡点 / 城市足迹」数据（默认不隐藏）
 mine_hide_car = switch, true, tag = 我的-隐藏我的车, desc = 隐藏我的页「我的车」卡片
 mine_hide_voice = switch, true, tag = 我的-隐藏热门语音, desc = 隐藏我的页「热门语音」卡片
 mine_hide_caricon = switch, true, tag = 我的-隐藏导航车标, desc = 隐藏我的页「导航车标」卡片
@@ -26,8 +29,10 @@ mine_hide_ugc = switch, true, tag = 我的-隐藏全民共建, desc = 隐藏我�
 
 [Rule]
 DOMAIN, httpdns.baidubce.com, REJECT
+DOMAIN, httpsdns.baidu.com, REJECT
 AND,((DOMAIN-SUFFIX,map.baidu.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,yongche.baidu.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN, ecom.map.baidu.com, REJECT
 DOMAIN, afdconf.baidu.com, REJECT
 DOMAIN, bz-ipdx.baidu.com, REJECT
 DOMAIN, integralwall.baidu.com, REJECT
@@ -50,15 +55,13 @@ DOMAIN-SUFFIX, ad.qumeng.com, REJECT
 DOMAIN-SUFFIX, api.wangmai.cn, REJECT
 
 [Rewrite]
-^https?:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/(?:entry|ad|material_async|poi_detail_page) reject-dict
-^https?:\/\/afdconf\.baidu\.com\/afd\/platform reject-dict
-^https?:\/\/integralwall\.baidu\.com\/integralwall\/ reject-dict
 ^https?:\/\/newclient\.map\.baidu\.com\/grow-engine\/api\/common\/userHome reject-dict
 ^https?:\/\/newclient\.map\.baidu\.com\/virtualassets\/skin\/ucenterrecommend reject-dict
+^https?:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get reject-dict
 
 [Script]
-http-response ^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:crossmarketing\/|phpui2\/\?.*qt=(?:ads|hw)(?:&|$)) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-二进制广告与角标净化
-http-response ^https?:\/\/(?:newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips|client\/noticebar\/get)|yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.js, requires-body=true, binary-body-mode=false, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-全站去广告与界面净化
+http-response ^https?:\/\/newclient\.map\.baidu\.com\/client\/(?:crossmarketing\/\?(?:(?!.*container=)|.*container=[^&]*yuanfang)|su\?|phpui2\/\?.*qt=(?:ads|hw|s)(?:&|$)) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.js, requires-body=true, binary-body-mode=true, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_footprint,mine_hide_tools,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-二进制广告与角标净化
+http-response ^https?:\/\/(?:newclient\.map\.baidu\.com\/(?:usercenter\/mine\/page|feed\/govui\/rich_content|client\/phpui2\/\?.*qt=avocado(?:&|$)|living\/growth\/resource\/distribute|contributor-bus\/bounty\/tips)|yongche\.baidu\.com\/(?:gomarketing\/api\/(?:activity\/pulldownnotice|popup\/getentrancecordovaurl)|goorder\/passenger\/(?:operationgirdle|cobuild\/pull|baseinfo)|marketing\/activity\/activitycard)|navimso\.map\.baidu\.com\/mso\/scene_engine\/navi_resource) script-path=https://raw.githubusercontent.com/xingjiu29/BaiduMap/refs/heads/main/BaiduMap.js, requires-body=true, binary-body-mode=false, timeout=15, argument={home_hide_feed,home_hide_ai_trip,search_hide_hotword,search_hide_hotrank,search_hide_ai,search_hide_xiaodu,poi_hide_ask_ai,poi_hide_ai_search,poi_hide_notes,poi_hide_ai_review,poi_hide_hotel,poi_hide_surrounding,poi_hide_discover,route_hide_scenic,mine_hide_footprint,mine_hide_tools,mine_hide_car,mine_hide_voice,mine_hide_caricon,mine_hide_sport,mine_hide_ugc}, tag=百度地图-全站去广告与界面净化
 
 [MitM]
-hostname = newclient.map.baidu.com, ecom.map.baidu.com, yongche.baidu.com, afdconf.baidu.com, integralwall.baidu.com
+hostname = newclient.map.baidu.com, yongche.baidu.com, navimso.map.baidu.com
