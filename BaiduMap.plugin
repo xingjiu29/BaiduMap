@@ -7,12 +7,12 @@
 #!loon_version = 3.5.3(1014)
 
 [Argument]
-tab_hide_ai = switch, true, tag = 底栏-隐藏出行问想想, desc = 隐藏底栏中间「出行问想想 / 长按说话」AI 按钮
-tab_hide_taxi = switch, true, tag = 底栏-隐藏打车, desc = 隐藏底栏「打车」标签，配合隐藏出行问想想可精简为 首页/周边/我的 三栏
-home_hide_feed = switch, true, tag = 首页-隐藏推荐与内容精选, desc = 隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流
+tab_hide_ai = switch, true, tag = 底栏-隐藏出行问想想, desc = 隐藏底栏中间「出行问想想 / 长按说话」AI 按钮（切换后需重启一次百度地图生效）
+tab_hide_taxi = switch, true, tag = 底栏-隐藏打车, desc = 隐藏底栏「打车」标签，配合隐藏出行问想想可精简为 首页/周边/我的 三栏（切换后需重启一次百度地图生效）
+home_hide_feed = switch, true, tag = 首页-隐藏推荐与内容精选, desc = 隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流（关闭恢复时仍自动去除信息流广告卡）
 home_hide_ai_trip = switch, true, tag = 首页-隐藏AI此刻出行卡, desc = 隐藏首页底部「AI此刻·最优路线」智能出行卡片
 search_hide_hotword = switch, true, tag = 搜索-隐藏搜索框热词, desc = 隐藏首页及搜索页搜索框滚动热词
-search_hide_hotrank = switch, true, tag = 搜索-隐藏热度飙升榜, desc = 隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜
+search_hide_hotrank = switch, true, tag = 搜索-隐藏热度飙升榜, desc = 隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜（保留历史记录）
 search_hide_ai = switch, true, tag = 搜索-隐藏AI模式与问一问, desc = 隐藏搜索页左上角「AI模式」按钮、「AI搜索 一问即答」入口与联想词「问一问AI」条目
 search_hide_xiaodu = switch, true, tag = 搜索-隐藏小度想想浮标, desc = 隐藏搜索页键盘上方「小度想想」语音浮标与页面引导浮条
 poi_hide_ask_ai = switch, true, tag = 详情页-隐藏问一问AI, desc = 隐藏地点详情页顶部「问一问 AI」标签
